@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ndirugendawa Rentals — rooms and accommodation in Nakaliro-Kayunga, Uganda. Contact us to ask about availability.">
+  <meta name="theme-color" content="#102a43">
+  <title>Ndirugendawa Rentals | Rooms & Accommodation</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --navy-2: #173f5f;
+      --teal: #0f8b83;
+      --gold: #e8b75a;
+      --ink: #172b3a;
+      --muted: #637789;
+      --paper: #f5f8fa;
+      --white: #ffffff;
+      --line: #e3ebf0;
+      --shadow: 0 18px 48px rgba(16,42,67,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: var(--navy); color: #dce8f0; font-size: .88rem; }
+    .topbar .container { display:flex; justify-content:space-between; gap:16px; padding:9px 0; flex-wrap:wrap; }
+    header { position: sticky; top:0; z-index:10; background:rgba(255,255,255,.96); backdrop-filter: blur(12px); border-bottom:1px solid var(--line); }
+    nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:850; letter-spacing:.02em; color:var(--navy); }
+    .brand-mark { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; color:white; background:linear-gradient(145deg,var(--teal),var(--navy-2)); font-size:1.1rem; box-shadow:0 8px 18px rgba(15,139,131,.22); }
+    .brand small { display:block; color:var(--muted); font-size:.67rem; letter-spacing:.18em; font-weight:750; margin-top:-3px; }
+    .navlinks { display:flex; align-items:center; gap:28px; color:#43596b; font-size:.94rem; font-weight:650; }
+    .navlinks a:hover { color:var(--teal); }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:9px; padding:13px 20px; border-radius:10px; font-weight:750; border:1px solid transparent; transition:.2s ease; cursor:pointer; }
+    .btn-primary { background:var(--teal); color:white; box-shadow:0 9px 20px rgba(15,139,131,.2); }
+    .btn-primary:hover { background:#0b746e; transform:translateY(-1px); }
+    .btn-light { color:var(--navy); background:white; border-color:#dbe6ec; }
+    .btn-light:hover { border-color:var(--teal); color:var(--teal); }
+    .hero { overflow:hidden; position:relative; background:linear-gradient(120deg,#102a43 0%,#173f5f 60%,#0f7775 100%); color:white; }
+    .hero:before,.hero:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.11); border-radius:50%; }
+    .hero:before { width:520px;height:520px;right:-110px;top:-230px; }
+    .hero:after { width:360px;height:360px;right:10px;top:-150px; }
+    .hero-grid { position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:54px; padding:82px 0 88px; }
+    .eyebrow { color:#a7e3dc; text-transform:uppercase; letter-spacing:.19em; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(2.6rem,5vw,4.6rem); line-height:1.04; letter-spacing:-.045em; margin:17px 0 22px; max-width:680px; }
+    .hero p { color:#d9e6ee; font-size:1.12rem; max-width:560px; margin:0 0 30px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .hero-note { margin-top:24px; color:#c0d1dd; font-size:.9rem; }
+    .visual { min-height:370px; position:relative; display:grid; place-items:center; }
+    .visual-card { width:min(100%,410px); padding:18px; border-radius:24px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.23); box-shadow:0 28px 70px rgba(0,0,0,.22); backdrop-filter:blur(10px); transform:rotate(2deg); }
+    .visual-scene { min-height:285px; border-radius:16px; overflow:hidden; position:relative; background:linear-gradient(180deg,#d9eef0 0%,#b9d8d1 47%,#789d84 48%,#446b5a 100%); }
+    .sun { position:absolute; width:72px;height:72px;border-radius:50%;background:#f4d58d;top:35px;right:45px;box-shadow:0 0 0 16px rgba(244,213,141,.15); }
+    .building { position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:70%; height:66%; background:#f4f0e8; border-radius:7px 7px 0 0; box-shadow:inset 0 0 0 7px #e5ded1; }
+    .roof { position:absolute; left:-7%; top:-17px; width:114%; height:26px; background:#173f5f; clip-path:polygon(8% 0,92% 0,100% 100%,0 100%); }
+    .windows { position:absolute; inset:32px 20px 22px; display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .windows span { background:#79a9b4; border:5px solid #d9d1c3; border-radius:3px; }
+    .door { position:absolute; bottom:0; left:43%; width:15%; height:34%; background:#875f42; border-radius:5px 5px 0 0; }
+    .greenery { position:absolute; bottom:0; left:0; right:0; height:25%; background:linear-gradient(0deg,#345f4d,#5e8b66); clip-path:polygon(0 45%,12% 28%,22% 52%,35% 20%,48% 48%,63% 18%,77% 49%,90% 25%,100% 44%,100% 100%,0 100%); }
+    .visual-caption { display:flex; justify-content:space-between; align-items:center; padding:15px 4px 2px; color:white; font-weight:750; }
+    .visual-caption span:last-child { color:#bfe8df; font-size:.83rem; font-weight:650; }
+    .trust-strip { background:#f4f8fa; border-bottom:1px solid var(--line); }
+    .trust-items { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:23px 0; }
+    .trust-item { display:flex; align-items:center; gap:12px; color:#41596b; font-weight:700; font-size:.93rem; }
+    .trust-icon { width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#e2f3f0;color:var(--teal);font-size:1.1rem; }
+    section { padding:82px 0; }
+    .section-head { max-width:650px; margin-bottom:34px; }
+    .kicker { color:var(--teal); text-transform:uppercase; letter-spacing:.17em; font-size:.75rem; font-weight:850; }
+    h2 { color:var(--navy); font-size:clamp(2rem,3.5vw,2.8rem); line-height:1.12; letter-spacing:-.035em; margin:10px 0 14px; }
+    .section-head p { color:var(--muted); margin:0; font-size:1.04rem; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
+    .about-panel { background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:30px; }
+    .about-panel h3 { color:var(--navy); margin:0 0 10px; font-size:1.28rem; }
+    .about-panel p { color:var(--muted); margin:0; }
+    .feature-list { display:grid; gap:16px; margin-top:25px; }
+    .feature { display:flex; gap:13px; align-items:flex-start; }
+    .check { flex:0 0 27px; width:27px;height:27px; border-radius:50%; display:grid;place-items:center;background:#dff3ee;color:#08776f;font-weight:900; }
+    .feature strong { display:block; color:var(--navy); margin-bottom:2px; }
+    .feature span { color:var(--muted); font-size:.94rem; }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .service-card { padding:25px; border:1px solid var(--line); border-radius:17px; background:white; box-shadow:0 8px 28px rgba(16,42,67,.045); }
+    .service-icon { width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#e8f5f3;color:var(--teal);font-size:1.35rem;margin-bottom:18px; }
+    .service-card h3 { color:var(--navy); margin:0 0 8px; font-size:1.12rem; }
+    .service-card p { color:var(--muted); margin:0; font-size:.94rem; }
+    .process { background:var(--paper); }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .step { background:white; padding:25px; border:1px solid var(--line); border-radius:16px; }
+    .step-num { color:var(--teal); font-weight:900; font-size:.8rem; letter-spacing:.15em; }
+    .step h3 { color:var(--navy); margin:9px 0 7px; }
+    .step p { color:var(--muted); margin:0; font-size:.94rem; }
+    .contact-wrap { display:grid; grid-template-columns:.9fr 1.1fr; gap:28px; align-items:stretch; }
+    .contact-info { background:var(--navy); color:white; border-radius:22px; padding:32px; }
+    .contact-info h2 { color:white; }
+    .contact-info p { color:#d0dce5; }
+    .contact-detail { display:flex; gap:13px; align-items:center; padding:14px 0; border-top:1px solid rgba(255,255,255,.14); }
+    .contact-detail b { display:block; font-size:.96rem; }
+    .contact-detail small { color:#c2d1dc; }
+    .contact-form { border:1px solid var(--line); border-radius:22px; padding:30px; box-shadow:var(--shadow); }
+    .contact-form h3 { margin:0 0 5px; color:var(--navy); font-size:1.35rem; }
+    .contact-form > p { color:var(--muted); margin:0 0 20px; font-size:.94rem; }
+    label { display:block; color:#40576a; font-size:.87rem; font-weight:750; margin:13px 0 6px; }
+    input,textarea,select { width:100%; padding:13px 14px; border:1px solid #d9e3e9; border-radius:9px; font:inherit; color:var(--ink); background:#fbfdfe; outline:none; }
+    input:focus,textarea:focus,select:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(15,139,131,.1); }
+    textarea { min-height:105px; resize:vertical; }
+    .form-note { color:var(--muted); font-size:.78rem; margin-top:10px; }
+    footer { background:#0b2032; color:#c4d2dc; padding:27px 0; font-size:.88rem; }
+    footer .container { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    .whatsapp-float { position:fixed; right:22px; bottom:22px; z-index:20; width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#1fbf68;color:white;font-size:1.55rem;box-shadow:0 10px 28px rgba(0,0,0,.2); }
+    .whatsapp-float:hover { transform:translateY(-3px); }
+    @media (max-width:800px) {
+      .navlinks { display:none; }
+      .hero-grid,.about-grid,.contact-wrap { grid-template-columns:1fr; }
+      .hero-grid { padding:62px 0; gap:25px; }
+      .visual { min-height:320px; }
+      .trust-items { grid-template-columns:1fr; gap:12px; }
+      .service-grid,.steps { grid-template-columns:1fr; }
+      section { padding:62px 0; }
+    }
+    @media (max-width:480px) {
+      .container { width:min(100% - 28px,1120px); }
+      .topbar .container { font-size:.78rem; }
+      .hero-actions .btn { width:100%; }
+      .visual-card { padding:12px; }
+      .visual-scene { min-height:245px; }
+      .contact-info,.contact-form { padding:23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Rooms & accommodation in Nakaliro-Kayunga, Uganda</span>
+      <span>Call us: <a href="tel:+256701257250">0701 257 250</a></span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Ndirugendawa Rentals home">
+        <span class="brand-mark">N</span>
+        <span>NDIRUGENDAWA<small>RENTALS</small></span>
+      </a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#services">Accommodation</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/256701257250" target="_blank" rel="noopener">Enquire now <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">A comfortable place starts here</div>
+          <h1>Find a room that feels like home.</h1>
+          <p>Welcome to Ndirugendawa Rentals. Get in touch with us to ask about rooms and accommodation in Nakaliro-Kayunga, Uganda.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/256701257250?text=Hello%20Ndirugendawa%20Rentals%2C%20I%20would%20like%20to%20ask%20about%20available%20accommodation." target="_blank" rel="noopener">Ask about availability <span>→</span></a>
+            <a class="btn btn-light" href="#contact">Contact us</a>
+          </div>
+          <div class="hero-note">Friendly enquiries · Local accommodation · Direct contact</div>
+        </div>
+        <div class="visual" aria-label="Illustration of a welcoming accommodation building">
+          <div class="visual-card">
+            <div class="visual-scene">
+              <div class="sun"></div>
+              <div class="building">
+                <div class="roof"></div>
+                <div class="windows"><span></span><span></span><span></span></div>
+                <div class="door"></div>
+              </div>
+              <div class="greenery"></div>
+            </div>
+            <div class="visual-caption"><span>Your next stay begins here</span><span>NAKALIRO · UGANDA</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-items">
+        <div class="trust-item"><span class="trust-icon">⌖</span> Based in Nakaliro-Kayunga</div>
+        <div class="trust-item"><span class="trust-icon">⌂</span> Rooms & accommodation</div>
+        <div class="trust-item"><span class="trust-icon">☎</span> Direct phone & WhatsApp enquiries</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="kicker">About us</div>
+          <h2>Making it easier to find your place to stay.</h2>
+          <p style="color:var(--muted);font-size:1.04rem">Ndirugendawa Rentals helps people enquire about room and accommodation options in Nakaliro-Kayunga, Uganda. Contact us directly to discuss your needs and find out what is currently available.</p>
+          <div class="feature-list">
+            <div class="feature"><span class="check">✓</span><div><strong>Speak to us directly</strong><span>Call or WhatsApp to make an enquiry.</span></div></div>
+            <div class="feature"><span class="check">✓</span><div><strong>Ask about current availability</strong><span>Get the latest information before making a decision.</span></div></div>
+            <div class="feature"><span class="check">✓</span><div><strong>Local location</strong><span>Find us in the Nakaliro-Kayunga area of Uganda.</span></div></div>
+          </div>
+        </div>
+        <div class="about-panel">
+          <h3>Looking for accommodation?</h3>
+          <p>Tell us what you need, when you need it, and how long you plan to stay. We will be happy to hear from you and discuss the available options.</p>
+          <div style="margin-top:23px"><a class="btn btn-primary" href="https://wa.me/256701257250?text=Hello%2C%20I%20am%20looking%20for%20accommodation.%20Please%20share%20your%20available%20options." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="background:#fbfcfd">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Accommodation enquiries</div>
+          <h2>Tell us what kind of stay you need.</h2>
+          <p>Contact Ndirugendawa Rentals to discuss your requirements. Availability and details are confirmed directly with our team.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">⌂</div><h3>Room enquiries</h3><p>Ask us about rooms that may suit your needs and preferred move-in date.</p></article>
+          <article class="service-card"><div class="service-icon">▣</div><h3>Stay details</h3><p>Discuss your expected length of stay and any important accommodation requirements.</p></article>
+          <article class="service-card"><div class="service-icon">☏</div><h3>Direct assistance</h3><p>Speak with us by phone or WhatsApp for current information and next steps.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Simple process</div>
+          <h2>How to make an enquiry</h2>
+          <p>Get in touch and we can take it from there.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">STEP 01</div><h3>Contact us</h3><p>Call or send a WhatsApp message to Ndirugendawa Rentals.</p></article>
+          <article class="step"><div class="step-num">STEP 02</div><h3>Share your needs</h3><p>Tell us the type of room you need and your preferred dates.</p></article>
+          <article class="step"><div class="step-num">STEP 03</div><h3>Confirm the details</h3><p>Ask about availability, location, price and any other details before agreeing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Get in touch</div>
+          <h2>Let's talk about your accommodation needs.</h2>
+          <p>Contact us directly. We look forward to hearing from you.</p>
+        </div>
+        <div class="contact-wrap">
+          <div class="contact-info">
+            <div class="eyebrow">Ndirugendawa Rentals</div>
+            <h2 style="font-size:2rem;margin-top:12px">We're here to help.</h2>
+            <p>For room and accommodation enquiries, reach us using the details below.</p>
+            <div class="contact-detail"><span>☎</span><div><b>Phone</b><small><a href="tel:+256701257250">0701 257 250</a></small></div></div>
+            <div class="contact-detail"><span>◉</span><div><b>WhatsApp</b><small><a href="https://wa.me/256701257250" target="_blank" rel="noopener">Message us directly</a></small></div></div>
+            <div class="contact-detail"><span>⌖</span><div><b>Location</b><small>Nakaliro-Kayunga, Uganda</small></div></div>
+          </div>
+          <form class="contact-form" id="enquiryForm">
+            <h3>Send an enquiry</h3>
+            <p>Complete the details below and your message will open in WhatsApp.</p>
+            <label for="visitorName">Your name</label>
+            <input id="visitorName" name="name" placeholder="Enter your name" required>
+            <label for="visitorPhone">Your phone number</label>
+            <input id="visitorPhone" name="phone" type="tel" placeholder="Enter your phone number">
+            <label for="stay">What are you looking for?</label>
+            <select id="stay" name="stay">
+              <option>Room accommodation</option>
+              <option>Information about availability</option>
+              <option>Price and rental details</option>
+              <option>Other enquiry</option>
+            </select>
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you need and your preferred dates..."></textarea>
+            <button class="btn btn-primary" type="submit" style="width:100%;margin-top:17px">Send via WhatsApp ↗</button>
+            <div class="form-note">This form does not store your information. It prepares a message in WhatsApp for you to send.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Ndirugendawa Rentals. All rights reserved.</span>
+      <span>Rooms & accommodation · Nakaliro-Kayunga, Uganda</span>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/256701257250" target="_blank" rel="noopener" aria-label="Chat with Ndirugendawa Rentals on WhatsApp">◉</a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('enquiryForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('visitorName').value.trim();
+      const phone = document.getElementById('visitorPhone').value.trim();
+      const stay = document.getElementById('stay').value;
+      const message = document.getElementById('message').value.trim();
+      const text = `Hello Ndirugendawa Rentals. My name is ${name}.${phone ? ` My phone number is ${phone}.` : ''} I am enquiring about: ${stay}.${message ? ` More details: ${message}` : ''}`;
+      window.open(`https://wa.me/256701257250?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
